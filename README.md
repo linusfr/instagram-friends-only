@@ -7,13 +7,23 @@
 
 The bouncer for Instagram web. Friends get past the rope; strangers, promoters and the algorithm wait outside.
 
+- **The algorithm** (the For you feed). All of its posts are turned away; see [Why is my feed empty?](#why-is-my-feed-empty).
 - **Strangers** (suggested posts). Instagram puts a Follow button on every account you don't follow, and labels the rest "Suggested for you". Either gets a post turned away.
 - **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
-- **The back rooms** (Reels and Explore). Their links disappear from the sidebar and the mobile bottom bar. Search lives behind the Explore door and goes with it.
+- **The back rooms** (Reels and Explore). Their links disappear from the sidebar and the mobile bottom bar without leaving gaps. Search lives behind the Explore door and goes with it.
 - **The side entrance** ("Also from Meta" in the desktop More menu). Meta AI, AI Studio, WhatsApp, Threads and Facebook leave the menu; Settings, Saved and the rest stay.
 - **The flyer guy** ("Use the app" bar on phones). Gone, Close button and all.
 
-Create, DMs, Stories and profiles stay open. The feed's order is still Instagram's; once your friends' posts run out, it may look empty.
+Create, DMs, Stories and profiles stay open. The loading spinner goes too, so a finished feed looks finished.
+
+## Why is my feed empty?
+
+You're on **For you**, which is what instagram.com opens by default. Instagram fills that feed with posts it picks, so this list hides all of it on purpose. Your friends' posts are on the other two feeds:
+
+- **Following**: everyone you follow, newest first.
+- **Favorites**: only the accounts you marked as favorites.
+
+Tap **For you** at the top of the feed and pick one, or bookmark [instagram.com/?variant=following](https://www.instagram.com/?variant=following) and always start from there. A filter list can't change which feed Instagram opens, so the bookmark is the way to skip For you entirely.
 
 ## Install
 

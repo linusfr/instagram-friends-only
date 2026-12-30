@@ -1,10 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { LIST, PAGE, cosmetics } from './brave.js';
+import { LIST, cosmetics } from './brave.js';
 import { applyProcedural } from './procedural.js';
 
 // Fixtures are anonymized snapshots of the real feed (see scripts/snapshot.js).
-// Each post carries data-expect: ad, suggested or friend.
+// Each post carries data-expect: ad, suggested or friend. Every fixture is
+// served as both feeds; the markup is the same, only the URL differs.
+const FOR_YOU = 'https://www.instagram.com/?variant=home';
+const FOLLOWING = 'https://www.instagram.com/?variant=following';
 const FIXTURES = new URL('./fixtures/', import.meta.url);
 const resources = cosmetics(readFileSync(LIST, 'utf8'));
 const files = readdirSync(FIXTURES).filter((f) => f.endsWith('.html'));
@@ -16,21 +19,26 @@ test('fixtures exist', () => {
   expect(files, 'run scripts/snapshot.js and `just fixture <name>`').not.toHaveLength(0);
 });
 
+const load = async (page, file, url) => {
+  const html = readFileSync(new URL(file, FIXTURES), 'utf8');
+  await page.route('**/*', (route) =>
+    route.request().url() === url ? route.fulfill({ contentType: 'text/html', body: html }) : route.abort(),
+  );
+  await page.goto(url);
+  await page.addStyleTag({
+    content: resources.hide_selectors.map((s) => `${s} { display: none !important; }`).join('\n'),
+  });
+  await page.evaluate(applyProcedural, resources.procedural_actions);
+};
+
 for (const file of files) {
-  test.describe(file, () => {
-    test.beforeEach(async ({ page }) => {
-      const html = readFileSync(new URL(file, FIXTURES), 'utf8');
-      await page.route('**/*', (route) =>
-        route.request().url() === PAGE
-          ? route.fulfill({ contentType: 'text/html', body: html })
-          : route.abort(),
-      );
-      await page.goto(PAGE);
-      await page.addStyleTag({
-        content: resources.hide_selectors.map((s) => `${s} { display: none !important; }`).join('\n'),
-      });
-      await page.evaluate(applyProcedural, resources.procedural_actions);
-    });
+  test(`${file} as For you: every post is hidden`, async ({ page }) => {
+    await load(page, file, FOR_YOU);
+    expect(await shown(page, 'main article')).not.toContain(true);
+  });
+
+  test.describe(`${file} as Following`, () => {
+    test.beforeEach(({ page }) => load(page, file, FOLLOWING));
 
     test('fixture has every kind of post', async ({ page }) => {
       for (const kind of ['ad', 'suggested', 'friend']) {
@@ -46,8 +54,22 @@ for (const file of files) {
       expect(await shown(page, 'article[data-expect="friend"]')).not.toContain(false);
     });
 
-    test('Reels and Explore are hidden', async ({ page }) => {
-      expect(await shown(page, 'a[href="/reels/"], a[href="/explore/"]')).not.toContain(true);
+    test('Reels, Explore and the loading spinner are hidden', async ({ page }) => {
+      const hidden = 'a[href="/reels/"], a[href="/explore/"], main [role="progressbar"], main svg[aria-label="Loading..."]';
+      expect(await shown(page, hidden)).not.toContain(true);
+    });
+
+    test('nav bar keeps no empty slots', async ({ page }) => {
+      // The row holding the DM link: every visible slot in it must still show a link.
+      const empty = await page.locator('a[href="/direct/inbox/"]').first().evaluate((a) => {
+        let row = a;
+        while (row.parentElement && row.parentElement.children.length < 4) row = row.parentElement;
+        row = row.parentElement;
+        return [...row.children].filter(
+          (slot) => slot.checkVisibility() && ![...slot.querySelectorAll('a, [role="link"], [role="button"]')].some((l) => l.checkVisibility()),
+        ).length;
+      });
+      expect(empty).toBe(0);
     });
 
     test('"Also from Meta" goes, the rest of the More menu stays', async ({ page }) => {

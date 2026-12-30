@@ -1,5 +1,5 @@
 ! Title: Instagram friends only
-! Description: Instagram web without suggested posts, Reels, Explore and feed ads, leaving posts from accounts you follow
+! Description: Instagram web with only the Following feed: no For you, suggested posts, Reels, Explore or feed ads
 ! Expires: 7 days
 ! Homepage: https://github.com/linusfr/instagram-friends-only
 
@@ -11,8 +11,19 @@ www.instagram.com##main article span:has-text(/^Suggested for you$/):upward(arti
 ! Feed ads: no Follow button and no readable "Sponsored" label, only an ig_redirect link
 www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
 
-! Reels and Explore links (desktop sidebar and mobile bottom bar).
-! Search links to Explore, so it goes too.
+! For you: hide the whole feed, so only Following (?variant=following) and
+! Favorites show posts. Instagram opens / and ?variant=home as For you.
+www.instagram.com##main article:matches-path(/^\/(\?(?!.*variant=(following|favorites)).*)?$/)
+
+! Loading spinner under the feed, so a finished feed looks finished
+www.instagram.com##main [role="progressbar"]
+www.instagram.com##main svg[aria-label="Loading..."]
+
+! Reels and Explore links (desktop sidebar and mobile bottom bar). Search links
+! to Explore, so it goes too. The wrapper goes with the link, or the bottom bar
+! keeps an empty slot and the icons space out unevenly.
+www.instagram.com##div:has(> span > div > a[href="/reels/"])
+www.instagram.com##div:has(> span > div > a[href="/explore/"])
 www.instagram.com##a[href="/reels/"]
 www.instagram.com##a[href="/explore/"]
 

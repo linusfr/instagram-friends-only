@@ -10,6 +10,8 @@ export function applyProcedural(actions) {
     'css-selector': (nodes, arg) =>
       nodes ? nodes.flatMap((n) => [...n.querySelectorAll(arg)]) : [...document.querySelectorAll(arg)],
     'has-text': (nodes, arg) => nodes.filter((n) => text(arg).test(n.textContent)),
+    // Like uBlock: matched against path plus query string.
+    'matches-path': (nodes, arg) => (text(arg).test(location.pathname + location.search) ? nodes : []),
     upward: (nodes, arg) =>
       nodes
         .map((n) => (/^\d+$/.test(arg) ? [...Array(+arg)].reduce((e) => e?.parentElement, n) : n.parentElement?.closest(arg)))
