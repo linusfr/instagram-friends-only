@@ -1,0 +1,40 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="Velvet rope logo"></p>
+
+# instagram-friends-only
+
+[![CI](https://github.com/linusfr/instagram-friends-only/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/linusfr/instagram-friends-only/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/linusfr/instagram-friends-only)](LICENSE)
+
+The bouncer for Instagram web. Friends get past the rope; strangers, promoters and the algorithm wait outside.
+
+- **Strangers** (suggested posts). Instagram puts a Follow button on every account you don't follow, and labels the rest "Suggested for you". Either gets a post turned away.
+- **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
+- **The back rooms** (Reels and Explore). Their links disappear from the sidebar and the mobile bottom bar. Search lives behind the Explore door and goes with it.
+
+Create, DMs, Stories and profiles stay open. The feed's order is still Instagram's; once your friends' posts run out, it may look empty.
+
+## Install
+
+Subscribe to this URL. Your blocker refreshes it by itself.
+
+```
+https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-friends-only.txt
+```
+
+| Where | Steps |
+|---|---|
+| Brave desktop | `brave://settings/shields/filters` → **Add custom filter lists** → paste the URL → **Add** |
+| Brave Android | Settings → Brave Shields & privacy → Content filtering → **Add custom filter lists** |
+| uBlock Origin | Dashboard → **Filter lists** → **Import…** at the bottom → paste the URL → **Apply changes** |
+
+Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them. The rules match the English interface only.
+
+## When the bouncer misses someone
+
+Instagram changes its markup often. To report it, or to fix it yourself:
+
+1. Open the logged-in feed in Chrome, scroll until an ad is on screen, open DevTools (`Cmd+Opt+I`), and paste [`scripts/snapshot.js`](scripts/snapshot.js) into the console. For mobile, turn on device mode (`Cmd+Shift+M`) and reload first. The script downloads an anonymized skeleton of the page as `ig-snapshot.html`: no names, captions, images or counts.
+2. `just fixture mobile` (or `desktop`) moves it from `~/Downloads` to `tests/fixtures/`.
+3. `just test` runs the list through Brave's filter engine (adblock-rs) against the fixtures: ads and suggestions must be hidden, friends, Create and DMs must stay.
+
+Development needs [Hermit](https://cashapp.github.io/hermit/) (`. bin/activate-hermit`) and pnpm; `just setup` installs the rest.

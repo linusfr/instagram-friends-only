@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hermit
+        run: curl -fsSL https://github.com/cashapp/hermit/releases/download/stable/install.sh | /bin/bash
+
+      # Version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@v4
+
+      # adblock-rs compiles from Rust here, with the toolchain from bin/.
+      - name: Install dependencies and Chromium
+        run: |
+          source bin/activate-hermit
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Hooks and tests
+        run: |
+          source bin/activate-hermit
+          just check

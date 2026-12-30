@@ -1,0 +1,3 @@
+allowBuilds:
+  # Brave's filter engine; compiles from Rust on install, needs cargo.
+  adblock-rs: true

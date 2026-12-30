@@ -1,0 +1,13 @@
+node_modules/
+# Hermit's CARGO_HOME
+.hermit/
+test-results/
+playwright-report/
+
+# AI context files
+CLAUDE.md
+AGENTS.md
+.ai-session-state.md
+
+# OS
+.DS_Store

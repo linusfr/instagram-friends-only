@@ -1,0 +1,17 @@
+! Title: Instagram friends only
+! Description: Instagram web without suggested posts, Reels, Explore and feed ads, leaving posts from accounts you follow
+! Expires: 7 days
+! Homepage: https://github.com/linusfr/instagram-friends-only
+
+! Suggested posts: Instagram shows a Follow button only on accounts you don't follow.
+! Some suggestions come without the button but are labelled.
+www.instagram.com##main article :is(button, [role="button"]):has-text(/^Follow$/):upward(article)
+www.instagram.com##main article span:has-text(/^Suggested for you$/):upward(article)
+
+! Feed ads: no Follow button and no readable "Sponsored" label, only an ig_redirect link
+www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
+
+! Reels and Explore links (desktop sidebar and mobile bottom bar).
+! Search links to Explore, so it goes too.
+www.instagram.com##a[href="/reels/"]
+www.instagram.com##a[href="/explore/"]
