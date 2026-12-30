@@ -3,15 +3,17 @@
 // links survive, account names, captions, images and counts do not. Each feed
 // post gets data-expect so the tests know what the list should do with it.
 (() => {
-  const TEXT = /^(Follow|Following|Suggested for you|Suggested posts|Sponsored|Paid partnership.*|Learn more|Sign up|Apply now|See details|Shop now|Install now|Book now|Download|Contact us|Watch more|Get offer|Order now|Create|Home|Search|Explore|Reels|Messages|Notifications|Profile|More|For you|Following)$/;
+  const TEXT = /^(Follow|Following|Suggested for you|Suggested posts|Sponsored|Paid partnership.*|Learn more|Sign up|Apply now|See details|Shop now|Install now|Book now|Download|Contact us|Watch more|Get offer|Order now|Create|Home|Search|Explore|Reels|Messages|Notifications|Profile|More|For you|Also from Meta|Settings)$/;
   const LABEL = /^(Home|Search|Explore|Reels|Messages|Direct|Notifications|Create|New post|Post|Profile|Settings|More|More options|Like|Unlike|Comment|Share|Save|Remove|Repost|Verified|Video player|Play|Pause|Next|Previous|Go back|Audio is muted|Adjust volume|Loading\.\.\.|Down chevron icon|Right chevron|Left chevron|Instagram)$/;
-  const FIXED = new Set(['/', '/explore/', '/reels/', '/direct/inbox/', '/notifications/', '/create/select/', '/create/style/']);
+  const META = /^https:\/\/(www\.meta\.ai|aistudio\.instagram\.com|www\.whatsapp\.com|www\.threads\.com|www\.facebook\.com)\/$/;
+  const FIXED = new Set(['/accounts/edit/', '/', '/explore/', '/reels/', '/direct/inbox/', '/notifications/', '/create/select/', '/create/style/']);
   const DROP = 'script,style,link,meta,noscript,img,video,canvas,iframe,picture,source,path,circle,rect,line,polyline,polygon,g,defs,title,use';
 
   const href = (h) => {
     if (h.includes('/ads/ig_redirect')) return 'https://www.facebook.com/ads/ig_redirect/?d=REDACTED';
     let p;
     try { p = new URL(h, location.origin); } catch { return '#'; }
+    if (META.test(p.origin + p.pathname)) return p.origin + '/';
     if (p.origin !== location.origin) return '#';
     if (FIXED.has(p.pathname)) return p.pathname;
     const m = p.pathname.match(/^\/(?:[\w.]+\/)?(p|reel)\/[\w-]+\/$/);

@@ -50,6 +50,12 @@ for (const file of files) {
       expect(await shown(page, 'a[href="/reels/"], a[href="/explore/"]')).not.toContain(true);
     });
 
+    test('"Also from Meta" goes, the rest of the More menu stays', async ({ page }) => {
+      test.skip(!(await page.locator('[role="dialog"] a[href="https://www.threads.com/"]').count()), 'More menu not open in this fixture');
+      expect(await shown(page, '[role="dialog"] a[href^="https://"]')).not.toContain(true);
+      expect(await shown(page, '[role="dialog"] a[href="/accounts/edit/"]')).toEqual([true]);
+    });
+
     test('Home, Create and DMs stay', async ({ page }) => {
       for (const selector of [
         'a[href="/"]:has(svg[aria-label="Home"])',

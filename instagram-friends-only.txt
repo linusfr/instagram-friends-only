@@ -15,3 +15,6 @@ www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
 ! Search links to Explore, so it goes too.
 www.instagram.com##a[href="/reels/"]
 www.instagram.com##a[href="/explore/"]
+
+! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
+www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))
