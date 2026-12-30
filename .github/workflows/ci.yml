@@ -20,7 +20,7 @@ jobs:
         run: curl -fsSL https://github.com/cashapp/hermit/releases/download/stable/install.sh | /bin/bash
 
       # Version comes from packageManager in package.json.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       # adblock-rs compiles from Rust here, with the toolchain from bin/.
       - name: Install dependencies and Chromium
