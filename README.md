@@ -11,6 +11,7 @@ The bouncer for Instagram web. Friends get past the rope; strangers, promoters a
 - **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
 - **The back rooms** (Reels and Explore). Their links disappear from the sidebar and the mobile bottom bar. Search lives behind the Explore door and goes with it.
 - **The side entrance** ("Also from Meta" in the desktop More menu). Meta AI, AI Studio, WhatsApp, Threads and Facebook leave the menu; Settings, Saved and the rest stay.
+- **The flyer guy** ("Use the app" bar on phones). Gone, Close button and all.
 
 Create, DMs, Stories and profiles stay open. The feed's order is still Instagram's; once your friends' posts run out, it may look empty.
 

@@ -56,6 +56,12 @@ for (const file of files) {
       expect(await shown(page, '[role="dialog"] a[href="/accounts/edit/"]')).toEqual([true]);
     });
 
+    test('"Use the app" bar is hidden', async ({ page }) => {
+      const button = page.locator('button', { hasText: /^Use the app$/ });
+      test.skip(!(await button.count()), 'no app banner in this fixture');
+      expect(await button.evaluateAll((els) => els.map((el) => el.checkVisibility()))).not.toContain(true);
+    });
+
     test('Home, Create and DMs stay', async ({ page }) => {
       for (const selector of [
         'a[href="/"]:has(svg[aria-label="Home"])',

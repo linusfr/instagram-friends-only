@@ -18,3 +18,6 @@ www.instagram.com##a[href="/explore/"]
 
 ! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
 www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))
+
+! "Use the app" bar above the mobile bottom bar
+www.instagram.com##section div:has(> div > div > button):has-text(/Use the app$/)
