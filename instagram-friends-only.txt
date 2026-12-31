@@ -3,23 +3,28 @@
 ! Expires: 7 days
 ! Homepage: https://github.com/linusfr/instagram-friends-only
 
+! Hidden posts turn invisible but keep their space. Removed, they would make
+! the page jump: Instagram drops posts that scrolled away and adds them again,
+! and Brave never shows a removed post again.
+
 ! Suggested posts: Instagram shows a Follow button only on accounts you don't follow.
-! Some suggestions come without the button but are labelled. Posts after
-! "You're all caught up" are left to the rule below.
-www.instagram.com##main article:not(main article ~ div:has(h3) ~ article) :is(button, [role="button"]):has-text(/^Follow$/):upward(article)
-www.instagram.com##main article:not(main article ~ div:has(h3) ~ article) span:has-text(/^Suggested for you$/):upward(article)
+! Some suggestions come without the button but are labelled.
+www.instagram.com##main article :is(button, [role="button"]):has-text(/^Follow$/):upward(article):style(visibility: hidden !important)
+www.instagram.com##main article span:has-text(/^Suggested for you$/):upward(article):style(visibility: hidden !important)
 
 ! Feed ads: no Follow button and no readable "Sponsored" label, only an ig_redirect link
-www.instagram.com##article:has(a[href*="/ads/ig_redirect"]):not(main article ~ div:has(h3) ~ article)
+www.instagram.com##article:has(a[href*="/ads/ig_redirect"]):style(visibility: hidden !important)
 
 ! For you, renamed Recents: your friends' new posts, up to "You're all caught up".
-! Everything after it is Instagram's picks. It turns invisible but keeps its
-! space: removed, it would leave the page end in view, and Instagram would load
-! more nonstop while the page jumps.
+! Everything after it is Instagram's picks and turns invisible. Removed, it
+! would leave the page end in view, and Instagram would load more nonstop.
+! Following, the full timeline, reads All next to it (desktop tabs).
 www.instagram.com##main article ~ div:has(h3) ~ article:style(visibility: hidden !important)
 www.instagram.com##main div:has(> div > div > h3):has-text(/^Suggested Posts$/)
 www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
 www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
+www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
+www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span:style(visibility: hidden !important; position: relative !important)
 www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 

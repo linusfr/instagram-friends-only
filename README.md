@@ -15,15 +15,15 @@ The bouncer for Instagram web. Friends get past the rope; strangers, promoters a
 - **The flyer guy** ("Use the app" bar on phones). Gone, Close button and all.
 - **The small print** (desktop footer). About, Blog, Jobs and the other links go, and so does the copyright line; the language picker stays.
 
-Create, DMs, Stories and profiles stay open. The loading spinner goes too, so a finished feed looks finished.
+Turned-away posts leave an empty gap instead of vanishing: when posts disappear outright, Instagram's feed jumps while you scroll. Create, DMs, Stories and profiles stay open. The loading spinner goes too, so a finished feed looks finished.
 
 ## Recents
 
-instagram.com opens **For you**. It starts with your friends' posts from the last few days, then shows "You're all caught up", then switches to posts Instagram picks. This list keeps the first part, renames the feed **Recents**, and makes everything after "You're all caught up" invisible. The invisible posts keep their space: removed, they would leave the end of the page in view, and Instagram would load more nonstop while the page jumps. So once you're caught up, there is only empty space below.
+instagram.com opens **For you**. It starts with your friends' posts from the last few days, then shows "You're all caught up", then switches to posts Instagram picks. This list keeps the first part, renames the feed **Recents**, and makes everything after "You're all caught up" invisible. Once you're caught up, there is only empty space below.
 
 For more than the last few days, switch to the other feeds at the top:
 
-- **Following**: everyone you follow, newest first, as far back as you scroll.
+- **All** (Following on phones): everyone you follow, newest first, as far back as you scroll.
 - **Favorites** (phones): only the accounts you marked as favorites.
 
 ## Install

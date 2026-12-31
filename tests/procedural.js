@@ -35,6 +35,7 @@ export function applyProcedural(actions) {
     for (const n of new Set(nodes)) {
       if (!action) n.style.setProperty('display', 'none', 'important');
       else if (action.type === 'remove') n.remove();
+      else if (action.type === 'style') n.setAttribute('style', `${n.getAttribute('style') ?? ''};${action.arg}`);
       else throw new Error(`procedural action not emulated: ${action.type}`);
     }
   }

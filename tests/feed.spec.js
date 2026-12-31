@@ -82,9 +82,10 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
       expect(state.filter(([v, tall]) => v !== 'hidden' || !tall)).toEqual([]);
     });
 
-    test('the For you tab reads Recents', async ({ page }) => {
+    test('the feeds read Recents and All', async ({ page }) => {
       const tabs = await label(page, 'main [role="tablist"] [role="tab"] span, nav header h1 span');
       expect(tabs).toContain('"Recents"');
+      if (await page.locator('main [role="tablist"]').count()) expect(tabs).toContain('"All"');
     });
   });
 
@@ -99,6 +100,13 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
 
     test('ads and suggested posts are hidden', async ({ page }) => {
       expect(await shown(page, `article:not([data-expect="friend"])`)).not.toContain(true);
+    });
+
+    test('hidden posts keep their space, so the page does not jump', async ({ page }) => {
+      const collapsed = await page
+        .locator('main article:not([data-expect="friend"])')
+        .evaluateAll((els) => els.filter((el) => !el.getBoundingClientRect().height).length);
+      expect(collapsed).toBe(0);
     });
 
     test('posts from friends stay', async ({ page }) => {
