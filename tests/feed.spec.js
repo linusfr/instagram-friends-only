@@ -31,7 +31,7 @@ const files = readdirSync(FIXTURES).filter((f) => f.endsWith('.html'));
 const shown = (page, selector) =>
   page.locator(selector).evaluateAll((els) => els.map((el) => el.checkVisibility({ visibilityProperty: true })));
 // Posts after "You're all caught up": Instagram's picks, kept invisible.
-const AFTER = 'main article ~ div:has(h3) ~ article';
+const AFTER = 'main article ~ div:not(:has(a, button, [role="button"])) ~ article';
 const label = (page, selector) =>
   page.locator(selector).evaluateAll((els) => els.map((el) => getComputedStyle(el, '::after').content));
 

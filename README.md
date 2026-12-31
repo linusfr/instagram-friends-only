@@ -7,6 +7,8 @@
 
 The bouncer for Instagram web. Friends get past the rope; strangers, promoters and the algorithm wait outside.
 
+**Last checked:** 2026-12-31, against instagram.com in desktop and phone layout with the English interface. Instagram changes its markup often; if this date is months old and something slips through, see [When the bouncer misses someone](#when-the-bouncer-misses-someone).
+
 - **The algorithm** (the For you feed, renamed Recents). Your friends' new posts get in, up to "You're all caught up"; see [Recents](#recents).
 - **Strangers** (suggested posts). Instagram puts a Follow button on every account you don't follow, and labels the rest "Suggested for you". Either gets a post turned away.
 - **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
@@ -23,7 +25,7 @@ instagram.com opens **For you**. It starts with your friends' posts from the las
 
 For more than the last few days, switch to the other feeds at the top:
 
-- **All** (Following on phones): everyone you follow, newest first, as far back as you scroll.
+- **All** (Following): everyone you follow, newest first, as far back as you scroll. On phones the page itself is still titled Following, because Favorites uses the same title markup.
 - **Favorites** (phones): only the accounts you marked as favorites.
 
 ## Install
@@ -40,7 +42,9 @@ https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-
 | Brave Android | Settings → Brave Shields & privacy → Content filtering → **Add custom filter lists** |
 | uBlock Origin | Dashboard → **Filter lists** → **Import…** at the bottom → paste the URL → **Apply changes** |
 
-Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them. The rules match the English interface only.
+Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them.
+
+Built and tested with Instagram set to English only. Several rules match on-screen text such as "Follow" and "Suggested for you", so in other languages suggested posts and other parts will likely slip through. Switch Instagram to English (language picker at the bottom of the page) for the intended result.
 
 ## Optional: Home opens Following (desktop)
 

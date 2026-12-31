@@ -18,14 +18,18 @@ www.instagram.com##article:has(a[href*="/ads/ig_redirect"]):style(visibility: hi
 ! For you, renamed Recents: your friends' new posts, up to "You're all caught up".
 ! Everything after it is Instagram's picks and goes, so the page ends there. A
 ! plain CSS rule, unlike the ones above: it follows the marker as Instagram
-! adds and drops posts, so nothing jumps.
-! Following, the full timeline, reads All next to it (desktop tabs).
-www.instagram.com##main article ~ div:has(h3) ~ article
-www.instagram.com##main div:has(> div > div > h3):has-text(/^Suggested Posts$/)
+! adds and drops posts, so nothing jumps. The marker is the one block between
+! posts with no link or button; phones have no h3 in it.
+! Following, the full timeline, reads All next to it: desktop tab and the phone's
+! feed picker. The phone's Following page title stays: Favorites has the same one.
+www.instagram.com##main article ~ div:not(:has(a, button, [role="button"])) ~ article
+www.instagram.com##main article ~ div > div > div:last-child:has-text(/^Suggested Posts$/)
 www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
 www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
 www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
+www.instagram.com##a[href="/?variant=following"] span:not(:has(*)):style(visibility: hidden !important; position: relative !important)
+www.instagram.com##a[href="/?variant=following"] span:not(:has(*))::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span:style(visibility: hidden !important; position: relative !important)
 www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 
