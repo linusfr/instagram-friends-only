@@ -13,6 +13,7 @@ The bouncer for Instagram web. Friends get past the rope; strangers, promoters a
 - **The back rooms** (Reels and Explore). The Reels link disappears from the sidebar and the mobile bottom bar without leaving a gap. Search still works: the Explore page keeps its search field and account results, but its grid of suggested posts is gone.
 - **The side entrance** ("Also from Meta" in the desktop More menu). Meta AI, AI Studio, WhatsApp, Threads and Facebook leave the menu; Settings, Saved and the rest stay.
 - **The flyer guy** ("Use the app" bar on phones). Gone, Close button and all.
+- **The small print** (desktop footer). About, Blog, Jobs and the other links go, and so does the copyright line; the language picker stays.
 
 Create, DMs, Stories and profiles stay open. The loading spinner goes too, so a finished feed looks finished.
 
@@ -23,7 +24,7 @@ You're on **For you**, which is what instagram.com opens by default. Instagram f
 - **Following**: everyone you follow, newest first.
 - **Favorites**: only the accounts you marked as favorites.
 
-Tap **For you** at the top of the feed and pick one, or bookmark [instagram.com/?variant=following](https://www.instagram.com/?variant=following) and always start from there. A filter list can't change which feed Instagram opens, so the bookmark is the way to skip For you entirely.
+Tap **For you** at the top of the feed and pick one, or bookmark [instagram.com/?variant=following](https://www.instagram.com/?variant=following) and always start from there. A filter list can't change which feed Instagram opens; on desktop, the [optional userscript](#optional-home-opens-following-desktop) can.
 
 ## Install
 
@@ -40,6 +41,15 @@ https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-
 | uBlock Origin | Dashboard → **Filter lists** → **Import…** at the bottom → paste the URL → **Apply changes** |
 
 Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them. The rules match the English interface only.
+
+## Optional: Home opens Following (desktop)
+
+A filter list can only hide things, not change where a link goes. The userscript [`instagram-following.user.js`](instagram-following.user.js) does that one job: instagram.com, the Home button and the Instagram logo open Following instead of For you. The back arrow on Following and Favorites still leads to the feed picker.
+
+1. Install [Violentmonkey](https://violentmonkey.github.io/) (or Tampermonkey) in Brave, Chrome or Firefox.
+2. Open the [raw script](https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-following.user.js) and confirm **Install**. It updates from there.
+
+Brave on Android runs no extensions, so on phones the Following bookmark stays the way in.
 
 ## When the bouncer misses someone
 

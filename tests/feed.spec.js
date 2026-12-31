@@ -102,6 +102,12 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
       expect(await button.evaluateAll((els) => els.map((el) => el.checkVisibility()))).not.toContain(true);
     });
 
+    test('footer: links go, the language picker stays', async ({ page }) => {
+      test.skip(!(await page.locator('footer[role="contentinfo"]').count()), 'no footer in this fixture');
+      expect(await shown(page, 'footer[role="contentinfo"] a')).not.toContain(true);
+      expect(await shown(page, 'footer[role="contentinfo"] svg[aria-label="Down chevron icon"]')).toEqual([true]);
+    });
+
     test('Home, Create and DMs stay', async ({ page }) => {
       for (const selector of [
         'a[href="/"]:has(svg[aria-label="Home"])',

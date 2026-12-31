@@ -39,3 +39,8 @@ www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/
 ! (Close is its icon's label): the bar sits last on the page, so a looser match
 ! also catches parent blocks ending with it, search box and all.
 www.instagram.com##section div:has(> div > div > button):has-text(/^(Close)?Use the app$/)
+
+! Desktop footer: the link block (About, Blog, Jobs ... Cancel contracts) and the
+! copyright line go; the language picker beside them stays.
+www.instagram.com##footer[role="contentinfo"] > div > div:has(a)
+www.instagram.com##footer[role="contentinfo"] > div > div:has(select, svg[aria-label="Down chevron icon"]) > div
