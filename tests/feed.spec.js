@@ -29,7 +29,11 @@ const resources = cosmetics(readFileSync(LIST, 'utf8'));
 const files = readdirSync(FIXTURES).filter((f) => f.endsWith('.html'));
 
 const shown = (page, selector) =>
-  page.locator(selector).evaluateAll((els) => els.map((el) => el.checkVisibility()));
+  page.locator(selector).evaluateAll((els) => els.map((el) => el.checkVisibility({ visibilityProperty: true })));
+// Posts after "You're all caught up": Instagram's picks, kept invisible.
+const AFTER = 'main article ~ div:has(h3) ~ article';
+const label = (page, selector) =>
+  page.locator(selector).evaluateAll((els) => els.map((el) => getComputedStyle(el, '::after').content));
 
 test('fixtures exist', () => {
   expect(files, 'run scripts/snapshot.js and `just fixture <name>`').not.toHaveLength(0);
@@ -61,9 +65,27 @@ for (const file of files.filter((f) => pageOf(f).startsWith('/explore/'))) {
 }
 
 for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
-  test(`${file} as For you: every post is hidden`, async ({ page }) => {
-    await load(page, file, FOR_YOU);
-    expect(await shown(page, 'main article')).not.toContain(true);
+  test.describe(`${file} as For you`, () => {
+    test.beforeEach(({ page }) => load(page, file, FOR_YOU));
+
+    test('friends\' new posts stay, ads and suggestions go', async ({ page }) => {
+      expect(await shown(page, `article[data-expect="friend"]:not(${AFTER})`)).not.toContain(false);
+      expect(await shown(page, `article:not([data-expect="friend"]):not(${AFTER})`)).not.toContain(true);
+    });
+
+    test('after "You\'re all caught up": invisible, but keeps its space', async ({ page }) => {
+      const after = page.locator(AFTER);
+      test.skip(!(await after.count()), 'feed end not in this fixture');
+      const state = await after.evaluateAll((els) =>
+        els.map((el) => [getComputedStyle(el).visibility, el.getBoundingClientRect().height > 0]),
+      );
+      expect(state.filter(([v, tall]) => v !== 'hidden' || !tall)).toEqual([]);
+    });
+
+    test('the For you tab reads Recents', async ({ page }) => {
+      const tabs = await label(page, 'main [role="tablist"] [role="tab"] span, nav header h1 span');
+      expect(tabs).toContain('"Recents"');
+    });
   });
 
   test.describe(`${file} as Following`, () => {
@@ -76,11 +98,11 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
     });
 
     test('ads and suggested posts are hidden', async ({ page }) => {
-      expect(await shown(page, 'article:not([data-expect="friend"])')).not.toContain(true);
+      expect(await shown(page, `article:not([data-expect="friend"])`)).not.toContain(true);
     });
 
     test('posts from friends stay', async ({ page }) => {
-      expect(await shown(page, 'article[data-expect="friend"]')).not.toContain(false);
+      expect(await shown(page, `article[data-expect="friend"]:not(${AFTER})`)).not.toContain(false);
     });
 
     test('Reels and the loading spinner are hidden', async ({ page }) => {

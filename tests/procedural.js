@@ -19,6 +19,14 @@ export function applyProcedural(actions) {
   };
   for (const json of actions) {
     const { selector, action } = JSON.parse(json);
+    // A plain selector with :style() becomes a stylesheet rule, as in Brave,
+    // so it can style pseudo-elements and elements added later.
+    if (action?.type === 'style' && selector.length === 1 && selector[0].type === 'css-selector') {
+      const style = document.createElement('style');
+      style.textContent = `${selector[0].arg} { ${action.arg} }`;
+      document.head.append(style);
+      continue;
+    }
     let nodes = null;
     for (const { type, arg } of selector) {
       if (!steps[type]) throw new Error(`procedural operator not emulated: ${type}`);

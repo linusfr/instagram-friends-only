@@ -7,7 +7,7 @@
 
 The bouncer for Instagram web. Friends get past the rope; strangers, promoters and the algorithm wait outside.
 
-- **The algorithm** (the For you feed). All of its posts are turned away; see [Why is my feed empty?](#why-is-my-feed-empty).
+- **The algorithm** (the For you feed, renamed Recents). Your friends' new posts get in, up to "You're all caught up"; see [Recents](#recents).
 - **Strangers** (suggested posts). Instagram puts a Follow button on every account you don't follow, and labels the rest "Suggested for you". Either gets a post turned away.
 - **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
 - **The back rooms** (Reels and Explore). The Reels link disappears from the sidebar and the mobile bottom bar without leaving a gap. Search still works: the Explore page keeps its search field and account results, but its grid of suggested posts is gone.
@@ -17,14 +17,14 @@ The bouncer for Instagram web. Friends get past the rope; strangers, promoters a
 
 Create, DMs, Stories and profiles stay open. The loading spinner goes too, so a finished feed looks finished.
 
-## Why is my feed empty?
+## Recents
 
-You're on **For you**, which is what instagram.com opens by default. Instagram fills that feed with posts it picks, so this list hides all of it on purpose. Your friends' posts are on the other two feeds:
+instagram.com opens **For you**. It starts with your friends' posts from the last few days, then shows "You're all caught up", then switches to posts Instagram picks. This list keeps the first part, renames the feed **Recents**, and makes everything after "You're all caught up" invisible. The invisible posts keep their space: removed, they would leave the end of the page in view, and Instagram would load more nonstop while the page jumps. So once you're caught up, there is only empty space below.
 
-- **Following**: everyone you follow, newest first.
-- **Favorites**: only the accounts you marked as favorites.
+For more than the last few days, switch to the other feeds at the top:
 
-Tap **For you** at the top of the feed and pick one, or bookmark [instagram.com/?variant=following](https://www.instagram.com/?variant=following) and always start from there. A filter list can't change which feed Instagram opens; on desktop, the [optional userscript](#optional-home-opens-following-desktop) can.
+- **Following**: everyone you follow, newest first, as far back as you scroll.
+- **Favorites** (phones): only the accounts you marked as favorites.
 
 ## Install
 
@@ -44,12 +44,12 @@ Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Do
 
 ## Optional: Home opens Following (desktop)
 
-A filter list can only hide things, not change where a link goes. The userscript [`instagram-following.user.js`](instagram-following.user.js) does that one job: instagram.com, the Home button and the Instagram logo open Following instead of For you. The back arrow on Following and Favorites still leads to the feed picker.
+For those who'd rather start on the full timeline than on Recents. A filter list can only hide things, not change where a link goes. The userscript [`instagram-following.user.js`](instagram-following.user.js) does that one job: instagram.com, the Home button and the Instagram logo open Following. The back arrow on Following and Favorites still leads to the feed picker.
 
 1. Install [Violentmonkey](https://violentmonkey.github.io/) (or Tampermonkey) in Brave, Chrome or Firefox.
 2. Open the [raw script](https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-following.user.js) and confirm **Install**. It updates from there.
 
-Brave on Android runs no extensions, so on phones the Following bookmark stays the way in.
+Brave on Android runs no extensions; on phones, bookmark [instagram.com/?variant=following](https://www.instagram.com/?variant=following) instead.
 
 ## When the bouncer misses someone
 

@@ -1,27 +1,27 @@
 ! Title: Instagram friends only
-! Description: Instagram web with only the Following feed: no For you, suggested posts, Reels, Explore grid or feed ads
+! Description: Instagram web with only your friends' posts: no suggested posts, feed ads, Reels or Explore grid
 ! Expires: 7 days
 ! Homepage: https://github.com/linusfr/instagram-friends-only
 
 ! Suggested posts: Instagram shows a Follow button only on accounts you don't follow.
-! Some suggestions come without the button but are labelled.
-www.instagram.com##main article :is(button, [role="button"]):has-text(/^Follow$/):upward(article)
-www.instagram.com##main article span:has-text(/^Suggested for you$/):upward(article)
+! Some suggestions come without the button but are labelled. Posts after
+! "You're all caught up" are left to the rule below.
+www.instagram.com##main article:not(main article ~ div:has(h3) ~ article) :is(button, [role="button"]):has-text(/^Follow$/):upward(article)
+www.instagram.com##main article:not(main article ~ div:has(h3) ~ article) span:has-text(/^Suggested for you$/):upward(article)
 
 ! Feed ads: no Follow button and no readable "Sponsored" label, only an ig_redirect link
-www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
+www.instagram.com##article:has(a[href*="/ads/ig_redirect"]):not(main article ~ div:has(h3) ~ article)
 
-! For you: hide the whole feed, so only Following and Favorites show posts.
-! Told apart by the feed header, not the URL: Brave did not apply a :matches-path
-! rule. Desktop: the first of the two feed tabs is selected (profiles have four).
-! Phones: the feed title opens the picker; on Following and Favorites it is a
-! back arrow instead.
-www.instagram.com##body:has([role="tablist"] > :first-child:nth-last-child(2) [role="tab"][aria-selected="true"]) main article
-www.instagram.com##body:has(nav header h1 [role="button"] svg[aria-label="Down chevron icon"]) main article
-
-! "Suggested Posts" heading under "You're all caught up": the posts below it go
-! by the rules above, the heading would stay alone. "All caught up" stays.
+! For you, renamed Recents: your friends' new posts, up to "You're all caught up".
+! Everything after it is Instagram's picks. It turns invisible but keeps its
+! space: removed, it would leave the page end in view, and Instagram would load
+! more nonstop while the page jumps.
+www.instagram.com##main article ~ div:has(h3) ~ article:style(visibility: hidden !important)
 www.instagram.com##main div:has(> div > div > h3):has-text(/^Suggested Posts$/)
+www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
+www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
+www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span:style(visibility: hidden !important; position: relative !important)
+www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 
 ! Loading spinner under the feed, so a finished feed looks finished
 www.instagram.com##main [role="progressbar"]
