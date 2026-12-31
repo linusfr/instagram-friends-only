@@ -19,7 +19,7 @@ Turned-away posts leave an empty gap instead of vanishing: when posts disappear 
 
 ## Recents
 
-instagram.com opens **For you**. It starts with your friends' posts from the last few days, then shows "You're all caught up", then switches to posts Instagram picks. This list keeps the first part, renames the feed **Recents**, and makes everything after "You're all caught up" invisible. Once you're caught up, there is only empty space below.
+instagram.com opens **For you**. It starts with your friends' posts from the last few days, then shows "You're all caught up", then switches to posts Instagram picks. This list keeps the first part, renames the feed **Recents**, and drops everything after "You're all caught up", so the page ends there.
 
 For more than the last few days, switch to the other feeds at the top:
 

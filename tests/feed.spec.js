@@ -73,13 +73,11 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
       expect(await shown(page, `article:not([data-expect="friend"]):not(${AFTER})`)).not.toContain(true);
     });
 
-    test('after "You\'re all caught up": invisible, but keeps its space', async ({ page }) => {
+    test('the page ends at "You\'re all caught up"', async ({ page }) => {
       const after = page.locator(AFTER);
       test.skip(!(await after.count()), 'feed end not in this fixture');
-      const state = await after.evaluateAll((els) =>
-        els.map((el) => [getComputedStyle(el).visibility, el.getBoundingClientRect().height > 0]),
-      );
-      expect(state.filter(([v, tall]) => v !== 'hidden' || !tall)).toEqual([]);
+      const heights = await after.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      expect(heights.filter(Boolean)).toEqual([]);
     });
 
     test('the feeds read Recents and All', async ({ page }) => {
@@ -104,7 +102,7 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
 
     test('hidden posts keep their space, so the page does not jump', async ({ page }) => {
       const collapsed = await page
-        .locator('main article:not([data-expect="friend"])')
+        .locator(`main article:not([data-expect="friend"]):not(${AFTER})`)
         .evaluateAll((els) => els.filter((el) => !el.getBoundingClientRect().height).length);
       expect(collapsed).toBe(0);
     });
