@@ -108,6 +108,13 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
       expect(await shown(page, 'footer[role="contentinfo"] svg[aria-label="Down chevron icon"]')).toEqual([true]);
     });
 
+    test('sidebar: suggestions and small print go, the profile row stays', async ({ page }) => {
+      test.skip(!(await page.locator('main a[href="/explore/people/"]').count()), 'no sidebar in this fixture');
+      expect(await shown(page, 'main a[href="/explore/people/"], main a[href="https://help.instagram.com/"]')).not.toContain(true);
+      const sw = page.locator('main', { hasText: 'Switch' }).getByText('Switch', { exact: true });
+      expect(await sw.evaluateAll((els) => els.map((el) => el.checkVisibility()))).toEqual([true]);
+    });
+
     test('Home, Create and DMs stay', async ({ page }) => {
       for (const selector of [
         'a[href="/"]:has(svg[aria-label="Home"])',

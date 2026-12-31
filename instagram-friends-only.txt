@@ -44,3 +44,9 @@ www.instagram.com##section div:has(> div > div > button):has-text(/^(Close)?Use 
 ! copyright line go; the language picker beside them stays.
 www.instagram.com##footer[role="contentinfo"] > div > div:has(a)
 www.instagram.com##footer[role="contentinfo"] > div > div:has(select, svg[aria-label="Down chevron icon"]) > div
+
+! Desktop feed sidebar: "Suggested for you" accounts and the small footer below
+! them go; your own profile row with Switch stays. Each block is the one holding
+! its own marker link but not the other's, so the sidebar as a whole survives.
+www.instagram.com##main div:has(a[href="/explore/people/"]):not(:has(a[href="https://help.instagram.com/"], article))
+www.instagram.com##main div:has(a[href="https://help.instagram.com/"]):not(:has(a[href="/explore/people/"], article))
