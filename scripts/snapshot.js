@@ -3,7 +3,7 @@
 // links survive, account names, captions, images and counts do not. Each feed
 // post gets data-expect so the tests know what the list should do with it.
 (() => {
-  const TEXT = /^(Follow|Following|Suggested for you|Suggested posts|Sponsored|Paid partnership.*|Learn more|Sign up|Apply now|See details|Shop now|Install now|Book now|Download|Contact us|Watch more|Get offer|Order now|Create|Home|Search|Explore|Reels|Messages|Notifications|Profile|More|For you|Also from Meta|Settings|Use the app|See all|Switch)$/;
+  const TEXT = /^(Follow|Following|Suggested for you|Suggested posts|Sponsored|Paid partnership.*|Learn more|Sign up|Apply now|See details|Shop now|Install now|Book now|Download|Contact us|Watch more|Get offer|Order now|Create|Home|Search|Explore|Reels|Messages|Notifications|Profile|More|For you|Also from Meta|Settings|Use the app|See all|Switch|You're all caught up|You've seen all new posts from the past \d+ days\.|Suggested Posts|View older posts)$/;
   const LABEL = /^(Home|Search|Explore|Reels|Messages|Direct|Notifications|Create|New post|Post|Profile|Settings|More|More options|Like|Unlike|Comment|Share|Save|Remove|Repost|Verified|Video player|Play|Pause|Next|Previous|Go back|Audio is muted|Adjust volume|Loading\.\.\.|Down chevron icon|Right chevron|Left chevron|Instagram|Close)$/;
   const META = /^https:\/\/(www\.meta\.ai|aistudio\.instagram\.com|www\.whatsapp\.com|www\.threads\.com|www\.facebook\.com|help\.instagram\.com)\/$/;
   const FIXED = new Set(['/accounts/edit/', '/explore/people/', '/', '/explore/', '/reels/', '/direct/inbox/', '/notifications/', '/create/select/', '/create/style/']);

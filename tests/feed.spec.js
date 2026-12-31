@@ -132,6 +132,14 @@ for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
       expect(await sw.evaluateAll((els) => els.map((el) => el.checkVisibility()))).toEqual([true]);
     });
 
+    test('end of feed: "Suggested Posts" goes, "all caught up" stays', async ({ page }) => {
+      const heading = page.locator('main h3', { hasText: /^Suggested Posts$/ });
+      test.skip(!(await heading.count()), 'feed end not in this fixture');
+      expect(await heading.evaluateAll((els) => els.map((el) => el.checkVisibility()))).toEqual([false]);
+      const caught = page.getByText("You're all caught up", { exact: true });
+      expect(await caught.evaluateAll((els) => els.map((el) => el.checkVisibility()))).toEqual([true]);
+    });
+
     test('Home, Create and DMs stay', async ({ page }) => {
       for (const selector of [
         'a[href="/"]:has(svg[aria-label="Home"])',

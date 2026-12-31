@@ -19,6 +19,10 @@ www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
 www.instagram.com##body:has([role="tablist"] > :first-child:nth-last-child(2) [role="tab"][aria-selected="true"]) main article
 www.instagram.com##body:has(nav header h1 [role="button"] svg[aria-label="Down chevron icon"]) main article
 
+! "Suggested Posts" heading under "You're all caught up": the posts below it go
+! by the rules above, the heading would stay alone. "All caught up" stays.
+www.instagram.com##main div:has(> div > div > h3):has-text(/^Suggested Posts$/)
+
 ! Loading spinner under the feed, so a finished feed looks finished
 www.instagram.com##main [role="progressbar"]
 www.instagram.com##main svg[aria-label="Loading..."]
