@@ -25,8 +25,10 @@ www.instagram.com##div:has(> span > div > a[href="/reels/"])
 www.instagram.com##a[href="/reels/"]
 
 ! Explore: the Search icon leads here, so the page stays for its search field and
-! account results; the grid of suggested posts goes.
-www.instagram.com##main div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input[type="search"])):matches-path(/^\/explore\//)
+! account results; the grid of suggested posts goes. Explore is told apart by
+! having neither feed posts (article) nor a profile header, not by its URL:
+! Brave did not apply a :matches-path rule when Instagram switched pages.
+www.instagram.com##main:not(:has(article)):not(:has(header)) div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input[type="search"]))
 
 ! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
 www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))
