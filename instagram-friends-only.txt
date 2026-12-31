@@ -24,14 +24,18 @@ www.instagram.com##main svg[aria-label="Loading..."]
 www.instagram.com##div:has(> span > div > a[href="/reels/"])
 www.instagram.com##a[href="/reels/"]
 
-! Explore: the Search icon leads here, so the page stays for its search field and
+! Explore: the Search icon leads here, so the page stays for its search box and
 ! account results; the grid of suggested posts goes. Explore is told apart by
 ! having neither feed posts (article) nor a profile header, not by its URL:
-! Brave did not apply a :matches-path rule when Instagram switched pages.
-www.instagram.com##main:not(:has(article)):not(:has(header)) div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input[type="search"]))
+! Brave did not apply a :matches-path rule when Instagram switched pages. Only
+! blocks holding nothing but post links go; on phones the search box can be a
+! link or button rather than an input, and must survive.
+www.instagram.com##main:not(:has(article)):not(:has(header)) div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input, nav, button, [role="button"], a:not([href^="/p/"]):not([href^="/reel/"])))
 
 ! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
 www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))
 
-! "Use the app" bar above the mobile bottom bar
-www.instagram.com##section div:has(> div > div > button):has-text(/Use the app$/)
+! "Use the app" bar above the mobile bottom bar. The whole text must be the bar's
+! (Close is its icon's label): the bar sits last on the page, so a looser match
+! also catches parent blocks ending with it, search box and all.
+www.instagram.com##section div:has(> div > div > button):has-text(/^(Close)?Use the app$/)
