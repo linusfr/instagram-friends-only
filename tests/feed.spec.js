@@ -5,9 +5,25 @@ import { applyProcedural } from './procedural.js';
 
 // Fixtures are anonymized snapshots of the real feed (see scripts/snapshot.js).
 // Each post carries data-expect: ad, suggested or friend. Every fixture is
-// served as both feeds; the markup is the same, only the URL differs.
+// served as both feeds. The feeds differ only in their header, so that is
+// switched to match what Instagram shows (checked live on 2026-12-31).
 const FOR_YOU = 'https://www.instagram.com/?variant=home';
 const FOLLOWING = 'https://www.instagram.com/?variant=following';
+
+const setFeed = (forYou) => {
+  // Desktop: two tabs, For you first.
+  document.querySelectorAll('[role="tablist"] [role="tab"]').forEach((tab, i) =>
+    tab.setAttribute('aria-selected', String((i === 0) === forYou)),
+  );
+  // Phones: Following and Favorites swap the picker title for a back arrow.
+  const picker = document.querySelector('nav header h1');
+  if (picker && !forYou) {
+    const back = document.createElement('a');
+    back.setAttribute('href', '/?variant=home');
+    back.innerHTML = '<svg aria-label="Back" role="img"></svg><span>Following</span>';
+    picker.replaceWith(back);
+  }
+};
 const FIXTURES = new URL('./fixtures/', import.meta.url);
 const resources = cosmetics(readFileSync(LIST, 'utf8'));
 const files = readdirSync(FIXTURES).filter((f) => f.endsWith('.html'));
@@ -25,6 +41,7 @@ const load = async (page, file, url) => {
     route.request().url() === url ? route.fulfill({ contentType: 'text/html', body: html }) : route.abort(),
   );
   await page.goto(url);
+  if (url === FOR_YOU || url === FOLLOWING) await page.evaluate(setFeed, url === FOR_YOU);
   await page.addStyleTag({
     content: resources.hide_selectors.map((s) => `${s} { display: none !important; }`).join('\n'),
   });

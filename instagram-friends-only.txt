@@ -11,9 +11,13 @@ www.instagram.com##main article span:has-text(/^Suggested for you$/):upward(arti
 ! Feed ads: no Follow button and no readable "Sponsored" label, only an ig_redirect link
 www.instagram.com##article:has(a[href*="/ads/ig_redirect"])
 
-! For you: hide the whole feed, so only Following (?variant=following) and
-! Favorites show posts. Instagram opens / and ?variant=home as For you.
-www.instagram.com##main article:matches-path(/^\/(\?(?!.*variant=(following|favorites)).*)?$/)
+! For you: hide the whole feed, so only Following and Favorites show posts.
+! Told apart by the feed header, not the URL: Brave did not apply a :matches-path
+! rule. Desktop: the first of the two feed tabs is selected (profiles have four).
+! Phones: the feed title opens the picker; on Following and Favorites it is a
+! back arrow instead.
+www.instagram.com##body:has([role="tablist"] > :first-child:nth-last-child(2) [role="tab"][aria-selected="true"]) main article
+www.instagram.com##body:has(nav header h1 [role="button"] svg[aria-label="Down chevron icon"]) main article
 
 ! Loading spinner under the feed, so a finished feed looks finished
 www.instagram.com##main [role="progressbar"]

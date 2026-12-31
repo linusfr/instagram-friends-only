@@ -40,7 +40,7 @@
       const { name, value } = attr;
       if (name === 'href') el.setAttribute('href', href(value));
       else if (name === 'aria-label') { if (!LABEL.test(value)) el.removeAttribute(name); }
-      else if (!['role', 'data-reel-type', 'data-expect', 'type'].includes(name)) el.removeAttribute(name);
+      else if (!['role', 'aria-selected', 'data-reel-type', 'data-expect', 'type'].includes(name)) el.removeAttribute(name);
     }
     for (const n of [...el.childNodes]) {
       if (n.nodeType === Node.TEXT_NODE) { if (!TEXT.test(n.textContent.trim())) n.remove(); }
