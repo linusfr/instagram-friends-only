@@ -1,5 +1,5 @@
 ! Title: Instagram friends only
-! Description: Instagram web with only the Following feed: no For you, suggested posts, Reels, Explore or feed ads
+! Description: Instagram web with only the Following feed: no For you, suggested posts, Reels, Explore grid or feed ads
 ! Expires: 7 days
 ! Homepage: https://github.com/linusfr/instagram-friends-only
 
@@ -19,13 +19,14 @@ www.instagram.com##main article:matches-path(/^\/(\?(?!.*variant=(following|favo
 www.instagram.com##main [role="progressbar"]
 www.instagram.com##main svg[aria-label="Loading..."]
 
-! Reels and Explore links (desktop sidebar and mobile bottom bar). Search links
-! to Explore, so it goes too. The wrapper goes with the link, or the bottom bar
-! keeps an empty slot and the icons space out unevenly.
+! Reels link (desktop sidebar and mobile bottom bar). The wrapper goes with the
+! link, or the bottom bar keeps an empty slot and the icons space out unevenly.
 www.instagram.com##div:has(> span > div > a[href="/reels/"])
-www.instagram.com##div:has(> span > div > a[href="/explore/"])
 www.instagram.com##a[href="/reels/"]
-www.instagram.com##a[href="/explore/"]
+
+! Explore: the Search icon leads here, so the page stays for its search field and
+! account results; the grid of suggested posts goes.
+www.instagram.com##main div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input[type="search"])):matches-path(/^\/explore\//)
 
 ! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
 www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))

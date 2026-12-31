@@ -51,7 +51,7 @@
   };
   walk(root);
 
-  const html = `<!doctype html>\n<!-- ${new Date().toISOString().slice(0, 10)} ${innerWidth}px ${navigator.userAgentData?.mobile ? 'mobile' : 'desktop'} -->\n<html><body>${root.innerHTML}</body></html>\n`;
+  const html = `<!doctype html>\n<!-- ${new Date().toISOString().slice(0, 10)} ${innerWidth}px ${navigator.userAgentData?.mobile ? 'mobile' : 'desktop'} ${location.pathname}${location.search} -->\n<html><body>${root.innerHTML}</body></html>\n`;
   const a = Object.assign(document.createElement('a'), {
     href: URL.createObjectURL(new Blob([html], { type: 'text/html' })),
     download: 'ig-snapshot.html',

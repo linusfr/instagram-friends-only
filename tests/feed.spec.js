@@ -31,7 +31,19 @@ const load = async (page, file, url) => {
   await page.evaluate(applyProcedural, resources.procedural_actions);
 };
 
-for (const file of files) {
+// Snapshots name their page in the header comment; older ones are the feed.
+const pageOf = (file) => readFileSync(new URL(file, FIXTURES), 'utf8').split('\n')[1].match(/ (\/\S*) -->/)?.[1] ?? '/';
+
+for (const file of files.filter((f) => pageOf(f).startsWith('/explore/'))) {
+  test(`${file}: Explore keeps search, loses the grid`, async ({ page }) => {
+    await load(page, file, `https://www.instagram.com${pageOf(file)}`);
+    await expect(page.locator('main a[href^="/p/"]')).not.toHaveCount(0);
+    expect(await shown(page, 'main a[href^="/p/"], main a[href^="/reel/"]')).not.toContain(true);
+    expect(await shown(page, 'input[type="search"]')).toEqual([true]);
+  });
+}
+
+for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
   test(`${file} as For you: every post is hidden`, async ({ page }) => {
     await load(page, file, FOR_YOU);
     expect(await shown(page, 'main article')).not.toContain(true);
@@ -54,9 +66,15 @@ for (const file of files) {
       expect(await shown(page, 'article[data-expect="friend"]')).not.toContain(false);
     });
 
-    test('Reels, Explore and the loading spinner are hidden', async ({ page }) => {
-      const hidden = 'a[href="/reels/"], a[href="/explore/"], main [role="progressbar"], main svg[aria-label="Loading..."]';
+    test('Reels and the loading spinner are hidden', async ({ page }) => {
+      const hidden = 'a[href="/reels/"], main [role="progressbar"], main svg[aria-label="Loading..."]';
       expect(await shown(page, hidden)).not.toContain(true);
+    });
+
+    test('Search (the Explore link) stays', async ({ page }) => {
+      const search = await shown(page, 'a[href="/explore/"]');
+      expect(search).not.toHaveLength(0);
+      expect(search).not.toContain(false);
     });
 
     test('nav bar keeps no empty slots', async ({ page }) => {

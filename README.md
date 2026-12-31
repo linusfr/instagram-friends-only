@@ -10,7 +10,7 @@ The bouncer for Instagram web. Friends get past the rope; strangers, promoters a
 - **The algorithm** (the For you feed). All of its posts are turned away; see [Why is my feed empty?](#why-is-my-feed-empty).
 - **Strangers** (suggested posts). Instagram puts a Follow button on every account you don't follow, and labels the rest "Suggested for you". Either gets a post turned away.
 - **Promoters** (feed ads). They show no Follow button and no readable "Sponsored" label, only an ad redirect link, and that is enough.
-- **The back rooms** (Reels and Explore). Their links disappear from the sidebar and the mobile bottom bar without leaving gaps. Search lives behind the Explore door and goes with it.
+- **The back rooms** (Reels and Explore). The Reels link disappears from the sidebar and the mobile bottom bar without leaving a gap. Search still works: the Explore page keeps its search field and account results, but its grid of suggested posts is gone.
 - **The side entrance** ("Also from Meta" in the desktop More menu). Meta AI, AI Studio, WhatsApp, Threads and Facebook leave the menu; Settings, Saved and the rest stay.
 - **The flyer guy** ("Use the app" bar on phones). Gone, Close button and all.
 
