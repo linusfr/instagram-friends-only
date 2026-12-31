@@ -62,6 +62,21 @@ for (const file of files.filter((f) => pageOf(f).startsWith('/explore/'))) {
     expect(await shown(page, 'main a[href^="/p/"], main a[href^="/reel/"]')).not.toContain(true);
     expect(await shown(page, 'input[type="search"]')).toEqual([true]);
   });
+
+  test(`${file}: Explore's own tabs go and are not renamed`, async ({ page }) => {
+    // Desktop Explore shows "For you | Not personalized" (seen live 2026-12-31).
+    await load(page, file, `https://www.instagram.com${pageOf(file)}`);
+    await page.evaluate(() => {
+      const list = document.createElement('div');
+      list.setAttribute('role', 'tablist');
+      list.innerHTML = ['For you', 'Not personalized']
+        .map((t) => `<div><div role="tab"><div><span>${t}</span></div></div></div>`)
+        .join('');
+      document.querySelector('main').append(list);
+    });
+    expect(await shown(page, 'main [role="tablist"]')).toEqual([false]);
+    expect(await label(page, 'main [role="tablist"] span')).not.toContain('"Recents"');
+  });
 }
 
 for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {

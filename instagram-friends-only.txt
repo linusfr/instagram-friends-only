@@ -24,10 +24,10 @@ www.instagram.com##article:has(a[href*="/ads/ig_redirect"]):style(visibility: hi
 ! feed picker. The phone's Following page title stays: Favorites has the same one.
 www.instagram.com##main article ~ div:not(:has(a, button, [role="button"])) ~ article
 www.instagram.com##main article ~ div > div > div:last-child:has-text(/^Suggested Posts$/)
-www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
-www.instagram.com##main [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
-www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
-www.instagram.com##main [role="tablist"] > :last-child:nth-child(2) [role="tab"] span::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
+www.instagram.com##main:not(:has(input)) [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
+www.instagram.com##main:not(:has(input)) [role="tablist"] > :first-child:nth-last-child(2) [role="tab"] span::after:style(content: "Recents" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
+www.instagram.com##main:not(:has(input)) [role="tablist"] > :last-child:nth-child(2) [role="tab"] span:style(visibility: hidden !important; position: relative !important)
+www.instagram.com##main:not(:has(input)) [role="tablist"] > :last-child:nth-child(2) [role="tab"] span::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 www.instagram.com##a[href="/?variant=following"] span:not(:has(*)):style(visibility: hidden !important; position: relative !important)
 www.instagram.com##a[href="/?variant=following"] span:not(:has(*))::after:style(content: "All" !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 0 !important; white-space: nowrap !important)
 www.instagram.com##nav header h1 [role="button"]:has(svg[aria-label="Down chevron icon"]) span:style(visibility: hidden !important; position: relative !important)
@@ -49,6 +49,10 @@ www.instagram.com##a[href="/reels/"]
 ! blocks holding nothing but post links go; on phones the search box can be a
 ! link or button rather than an input, and must survive.
 www.instagram.com##main:not(:has(article)):not(:has(header)) div:has(a[href^="/p/"], a[href^="/reel/"]):not(:has(input, nav, button, [role="button"], a:not([href^="/p/"]):not([href^="/reel/"])))
+
+! Explore's "For you | Not personalized" tabs switch the hidden grid, so they go.
+! The feed tabs above are told apart from them by Explore's search field.
+www.instagram.com##main:has(input) [role="tablist"]
 
 ! "Also from Meta" in the desktop More menu (Meta AI, AI Studio, WhatsApp, Threads, Facebook)
 www.instagram.com##[role="dialog"] div:has(> * a[href^="https://www.threads.com/"]):not(:has(a[href="/accounts/edit/"]))
