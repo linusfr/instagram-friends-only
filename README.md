@@ -17,7 +17,7 @@ What it changes:
 - **Explore** keeps its search field and account results; its grid of suggested posts is hidden.
 - **"Also from Meta"** (Meta AI, AI Studio, WhatsApp, Threads, Facebook) leaves the desktop More menu.
 - **"Use the app"** bar on phones is hidden.
-- **Desktop footer and sidebar**: links, copyright line and suggested accounts are hidden; the language picker and your profile row stay.
+- **Desktop footer and sidebar**: links and copyright line are hidden; the language picker, your profile row and the suggested accounts stay.
 - **Loading spinner** under the feed is hidden, so a finished feed looks finished.
 
 Hidden posts leave an empty gap instead of vanishing: when posts disappear outright, Instagram's feed jumps while you scroll. Create, DMs, Stories and profiles are untouched.

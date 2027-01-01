@@ -67,8 +67,7 @@ www.instagram.com##section div:has(> div > div > button):has-text(/^(Close)?Use 
 www.instagram.com##footer[role="contentinfo"] > div > div:has(a)
 www.instagram.com##footer[role="contentinfo"] > div > div:has(select, svg[aria-label="Down chevron icon"]) > div
 
-! Desktop feed sidebar: "Suggested for you" accounts and the small footer below
-! them go; your own profile row with Switch stays. Each block is the one holding
-! its own marker link but not the other's, so the sidebar as a whole survives.
-www.instagram.com##main:has(article) div:has(a[href="/explore/people/"]):not(:has(a[href="https://help.instagram.com/"], article))
+! Desktop feed sidebar: the small footer goes; your profile row and the
+! "Suggested for you" accounts stay. The block is the one holding the footer's
+! Help link but not the suggestions' See all link, so the sidebar survives.
 www.instagram.com##main:has(article) div:has(a[href="https://help.instagram.com/"]):not(:has(a[href="/explore/people/"], article))
