@@ -45,7 +45,7 @@ https://raw.githubusercontent.com/linusfr/instagram-friends-only/main/instagram-
 | Brave Android | Settings → Brave Shields & privacy → Content filtering → **Add custom filter lists** |
 | uBlock Origin | Dashboard → **Filter lists** → **Import…** at the bottom → paste the URL → **Apply changes** |
 
-Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them.
+Unsubscribe from other Instagram lists that hide the whole feed, such as Anti-Doom Scrolling: they take your friends with them. Also remove Instagram rules you once pasted into Brave's custom filters: they stay active next to every list and can undo this one, for example by hiding Explore.
 
 Built and tested with Instagram set to English only. Several rules match on-screen text such as "Follow" and "Suggested for you", so in other languages suggested posts and other parts will likely slip through. Switch Instagram to English (language picker at the bottom of the page) for the intended result.
 

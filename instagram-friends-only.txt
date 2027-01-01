@@ -70,5 +70,5 @@ www.instagram.com##footer[role="contentinfo"] > div > div:has(select, svg[aria-l
 ! Desktop feed sidebar: "Suggested for you" accounts and the small footer below
 ! them go; your own profile row with Switch stays. Each block is the one holding
 ! its own marker link but not the other's, so the sidebar as a whole survives.
-www.instagram.com##main div:has(a[href="/explore/people/"]):not(:has(a[href="https://help.instagram.com/"], article))
-www.instagram.com##main div:has(a[href="https://help.instagram.com/"]):not(:has(a[href="/explore/people/"], article))
+www.instagram.com##main:has(article) div:has(a[href="/explore/people/"]):not(:has(a[href="https://help.instagram.com/"], article))
+www.instagram.com##main:has(article) div:has(a[href="https://help.instagram.com/"]):not(:has(a[href="/explore/people/"], article))

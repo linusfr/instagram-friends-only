@@ -79,6 +79,25 @@ for (const file of files.filter((f) => pageOf(f).startsWith('/explore/'))) {
   });
 }
 
+test('notifications stay, though the page lists suggested accounts', async ({ page }) => {
+  // Phones show notifications as a page, with "Suggested for you" and its
+  // See all link (/explore/people/) below them, and no feed posts.
+  const html = `<!doctype html><section><main role="main"><div><div>
+    <div><a href="/user/">friend</a> liked your post. <a href="/p/POST/">post</a></div>
+    <div><span>Suggested for you</span><a href="/explore/people/">See all</a></div>
+  </div></div></main></section>`;
+  const url = 'https://www.instagram.com/notifications/';
+  await page.route('**/*', (route) =>
+    route.request().url() === url ? route.fulfill({ contentType: 'text/html', body: html }) : route.abort(),
+  );
+  await page.goto(url);
+  await page.addStyleTag({
+    content: resources.hide_selectors.map((s) => `${s} { display: none !important; }`).join('\n'),
+  });
+  await page.evaluate(applyProcedural, resources.procedural_actions);
+  expect(await shown(page, 'main a[href="/user/"]')).toEqual([true]);
+});
+
 for (const file of files.filter((f) => !pageOf(f).startsWith('/explore/'))) {
   test.describe(`${file} as For you`, () => {
     test.beforeEach(({ page }) => load(page, file, FOR_YOU));
